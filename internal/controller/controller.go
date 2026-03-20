@@ -28,7 +28,7 @@ type Controller struct {
 	recHistory *history.RecommendationHistory
 
 	seasonalityCfg seasonality.Config
-	calendar       calendar.StaticCalendar
+	calendar       *calendar.StaticCalendar
 
 	lastScaleUp   time.Time
 	lastScaleDown time.Time
@@ -67,7 +67,7 @@ func New(
 		PreHolidayFactor:  cfg.PreHolidayFactor,
 	}
 
-	var cal calendar.StaticCalendar
+	var cal *calendar.StaticCalendar
 	if len(cfg.Holidays) > 0 {
 		cal = calendar.NewStaticCalendar(cfg.Holidays)
 	}
